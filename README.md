@@ -2,7 +2,7 @@
 
 Statische Startseite für https://www.ft-engineering.org (GitHub Pages).
 Das Login-Formular schickt per POST an das Kundenportal
-(`https://status.ft-engineering.org:8443/login`); falsche Zugangsdaten
+(`https://status.ft-engineering.org/login`); falsche Zugangsdaten
 werden dort angezeigt.
 
 Das Portal erlaubt diesen POST ohne CSRF-Token nur von den Origins in
