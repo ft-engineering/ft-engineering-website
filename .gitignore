@@ -1,0 +1,22 @@
+# Betriebssystem / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# Lokale Zugangsdaten, nie ins Repo
+.env
+.env.*
+
+# Logs, temporaere Dateien
+*.log
+*.tmp
+*.bak
+
+# Build-/Tooling-Ordner (falls spaeter ein Generator oder npm dazukommt)
+node_modules/
+dist/
+.cache/
