@@ -37,7 +37,7 @@ button:disabled{opacity:.6;cursor:wait}
 <img src="brand/ft-logo-white.png" alt="FT Engineering" style="height:40px">
 <button class="burger" id="burger" type="button" aria-label="Menú" aria-expanded="false" aria-controls="nav-main"><svg class="ic-m" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ic-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 <nav id="nav-main" class="links" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;font-family:'IBM Plex Mono',monospace;font-size:13px">
-<a href="#modulos">/módulos</a><a href="#proceso">/proceso</a><a href="#contacto">/contacto</a>
+<a href="#modulos">/módulos</a><a href="#demo">/demo</a><a href="#proceso">/proceso</a><a href="#contacto">/contacto</a>
 <a href="#acceso" style="border:1px solid #cfe1ff;padding:9px 16px;font-weight:600">acceso_clientes</a>
 </nav>
 </header>
@@ -65,6 +65,7 @@ button:disabled{opacity:.6;cursor:wait}
 <input id="p6" name="password" type="password" autocomplete="current-password" style="height:44px;padding:0 12px;border:1px solid #8fb4ee;background:#06214a;color:#fff;font-size:15px">
 <button type="submit" style="margin-top:16px;height:46px;border:0;background:#f58509;color:#0a2a54;font-size:15px;font-weight:700;cursor:pointer">Ingresar</button>
 </form>
+<a href="#demo" style="display:inline-block;margin-top:16px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#cfe1ff">/ ver_demo →</a>
 </div>
 </aside>
 </section>
@@ -119,6 +120,42 @@ button:disabled{opacity:.6;cursor:wait}
 
 <a class="xx" href="#contacto" style="display:flex;flex-direction:column;padding:26px;border:2px dashed #f58509;background:rgba(245,133,9,.08);color:#fff"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#f58509">MOD-XX</div><h3 style="margin:10px 0 8px;font-size:21px;font-weight:700">Su módulo</h3><p style="margin:0;color:#e6efff;font-size:15px">¿Un proceso que no está en la lista? Lo desarrollamos según su necesidad.</p><span style="margin-top:auto;padding-top:16px;font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;color:#f58509">contarnos_su_caso →</span></a>
 
+</div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" style="border-top:2px solid #cfe1ff">
+<div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,88px) clamp(20px,5vw,40px) clamp(56px,9vw,96px);box-sizing:border-box">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#f58509">// demo</div>
+<h2 style="margin:12px 0 0;font-size:clamp(28px,6.5vw,42px);line-height:1.12;font-weight:700;max-width:760px">Pruébelo</h2>
+<p style="margin:16px 0 0;color:#cfe1ff;max-width:620px;font-size:17px">Explore cómo revisar e interactuar con las automatizaciones a través del portal.</p>
+<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:stretch;margin-top:40px">
+<div style="flex:1 1 700px;min-width:0;border:2px solid #cfe1ff;background:#0a2a54;display:flex;flex-direction:column">
+<div style="padding:10px 16px;border-bottom:2px solid #cfe1ff;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#cfe1ff">// vista_previa · portal de clientes</div>
+<img src="brand/demo-sda.jpg" alt="Vista previa del portal de clientes: estado de declaraciones aduaneras" loading="lazy" style="display:block;width:100%;height:auto;flex:1 1 auto;min-height:0;object-fit:cover;object-position:top left">
+</div>
+<div style="flex:1 1 400px;max-width:100%;display:flex;flex-direction:column;gap:20px">
+<div style="flex:1 1 auto;padding:26px;border:1px solid #8fb4ee;background:#0a2a54;display:flex;flex-direction:column;box-sizing:border-box">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#f58509">DEMO-01</div>
+<h3 style="margin:10px 0 8px;font-size:21px;font-weight:700">Declaraciones aduaneras</h3>
+<p style="margin:0;color:#cfe1ff;font-size:15px">Estado de transmisión a Aduana de sus embarques: pendientes, rechazados y transmitidos.</p>
+<form method="post" action="https://status.ft-engineering.org/login" target="_blank" rel="noopener" style="margin-top:auto;padding-top:20px">
+<input type="hidden" name="username" value="demo-sda"><input type="hidden" name="password" value="test">
+<button type="submit" style="height:46px;padding:0 24px;border:0;background:#f58509;color:#0a2a54;font-size:15px;font-weight:700;cursor:pointer">Abrir demo →</button>
+</form>
+</div>
+<div style="flex:1 1 auto;padding:26px;border:1px solid #8fb4ee;background:#0a2a54;display:flex;flex-direction:column;box-sizing:border-box">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#f58509">DEMO-02</div>
+<h3 style="margin:10px 0 8px;font-size:21px;font-weight:700">Facturación electrónica</h3>
+<p style="margin:0;color:#cfe1ff;font-size:15px">Consulte y descargue los documentos tributarios generados desde sus operaciones.</p>
+<form method="post" action="https://status.ft-engineering.org/login" target="_blank" rel="noopener" style="margin-top:auto;padding-top:20px">
+<input type="hidden" name="username" value="demo-facturas"><input type="hidden" name="password" value="test">
+<button type="submit" style="height:46px;padding:0 24px;border:0;background:#f58509;color:#0a2a54;font-size:15px;font-weight:700;cursor:pointer">Abrir demo →</button>
+</form>
+</div>
+</div>
+</div>
+<p style="margin:20px 0 0;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8fb4ee">// datos ficticios · acceso de demostración</p>
 </div>
 </section>
 
