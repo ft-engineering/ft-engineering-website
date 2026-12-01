@@ -1,58 +1,212 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FT Engineering – Portal de Clientes</title>
-  <meta name="referrer" content="origin">
-  <link rel="stylesheet" href="login.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="origin">
+<title>FT Engineering – Automatización a medida para logística y aduana</title>
+<meta name="description" content="Desarrollo a medida para logística y aduana: integración con CargoWise, declaraciones aduaneras, facturación electrónica y más. Si lo hace a mano, podemos automatizarlo.">
+<meta property="og:title" content="FT Engineering – Si lo hace a mano, podemos automatizarlo.">
+<meta property="og:description" content="Automatizaciones a medida para logística y aduana, con desarrollo asistido por IA.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;background:#0a2a54}
+a{color:#cfe1ff;text-decoration:none}a:hover{color:#fff}
+input,textarea,button{font-family:inherit}
+input:focus,textarea:focus{outline:2px solid #f58509;outline-offset:1px}
+.wa:hover{background:rgba(245,133,9,.2);color:#fff}
+.xx:hover{background:rgba(245,133,9,.2)!important;color:#fff}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+button:disabled{opacity:.6;cursor:wait}
+#estado{margin-top:14px;font-size:15px;min-height:1.5em}
+#estado.ok{color:#9be8a8}
+#estado.err{color:#ffb4a8}
+.burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid #cfe1ff;background:transparent;color:#fff;cursor:pointer}
+.burger .ic-x{display:none}.burger.is-open .ic-x{display:block}.burger.is-open .ic-m{display:none}
+@media(max-width:760px){.burger{display:flex}.links{display:none!important;width:100%;flex-direction:column;align-items:stretch!important;gap:0!important;border-top:1px solid rgba(207,225,255,.3);font-size:15px!important}.links.open{display:flex!important}.links a{padding:14px 4px!important;border-bottom:1px solid rgba(207,225,255,.15)}.links a:last-child{margin-top:14px;text-align:center;border:1px solid #cfe1ff!important;padding:14px!important}}
+</style>
 </head>
-<body class="lg">
-  <div class="lg-hero">
-    <div class="lg-wave"></div>
-    <div class="lg-horizon"></div>
-    <img class="lg-reflect" src="brand/login-ship.svg" alt="" aria-hidden="true">
-    <img class="lg-ship" src="brand/login-ship.svg" alt="" aria-hidden="true">
-    <img class="lg-logo" src="brand/ft-logo-white.png" alt="FT Engineering">
+<body>
+<div style="width:100%;background-color:#0a2a54;background-image:linear-gradient(rgba(180,210,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(180,210,255,.16) 1px,transparent 1px),linear-gradient(rgba(180,210,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(180,210,255,.07) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;color:#fff;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.55">
 
-    <div class="lg-copy">
-      <h1>Logística, aduana y facturación,<br><em>automatizadas</em>.</h1>
-      <ul class="lg-feats">
-        <li><b>Declaraciones aduaneras</b><span>Estado de transmisión SDA / Sidemar en vivo</span></li>
-        <li><b>Facturación</b><span>Documentos tributarios y descargas</span></li>
-        <li><b>Siempre actualizado</b><span>Datos sincronizados automáticamente</span></li>
-      </ul>
-    </div>
+<header style="max-width:1280px;margin:0 auto;padding:20px clamp(20px,5vw,40px);box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px">
+<img src="brand/ft-logo-white.png" alt="FT Engineering" style="height:40px">
+<button class="burger" id="burger" type="button" aria-label="Menú" aria-expanded="false" aria-controls="nav-main"><svg class="ic-m" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ic-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<nav id="nav-main" class="links" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;font-family:'IBM Plex Mono',monospace;font-size:13px">
+<a href="#modulos">/módulos</a><a href="#proceso">/proceso</a><a href="#contacto">/contacto</a>
+<a href="#acceso" style="border:1px solid #cfe1ff;padding:9px 16px;font-weight:600">acceso_clientes</a>
+</nav>
+</header>
 
-    <main class="lg-card">
-      <h2>Portal de Clientes</h2>
-      <div class="lg-sub">Ingrese con su usuario y contraseña</div>
-      <form method="post" action="https://status.ft-engineering.org/login">
-        <label for="username">Usuario</label>
-        <input type="text" id="username" name="username" placeholder="Nombre de usuario" autocomplete="username" required autofocus>
-        <label for="password">Contraseña</label>
-        <div class="lg-pw">
-          <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
-          <button type="button" class="lg-eye" id="toggle-pw" aria-label="Mostrar contraseña" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-          </button>
-        </div>
-        <button type="submit">Ingresar</button>
-      </form>
-    </main>
+<!-- HERO -->
+<section style="max-width:1280px;margin:0 auto;padding:56px clamp(20px,5vw,40px) clamp(56px,9vw,88px);box-sizing:border-box;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start;justify-content:space-between">
+<div style="flex:1 1 600px;max-width:740px">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#f58509">&gt; desarrollo_a_medida.logística_y_aduana</div>
+<h1 style="margin:18px 0 0;font-size:clamp(34px,8.5vw,68px);line-height:1.04;font-weight:700;letter-spacing:-.025em">Si lo hace a mano, podemos automatizarlo.</h1>
+<p style="margin:24px 0 0;font-size:20px;line-height:1.6;color:#cfe1ff;max-width:620px">Diseñamos y construimos automatizaciones según su necesidad: de CargoWise a Aduana, de la operación a la factura. Con desarrollo asistido por IA, para entregas ultrarrápidas.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:34px">
+<a href="#contacto" style="background:#f58509;color:#0a2a54;font-weight:700;padding:16px 28px">Solicitar análisis de su proceso</a>
+<a href="#modulos" style="border:1px solid #cfe1ff;color:#fff;font-weight:600;padding:15px 27px">Ver módulos</a>
+</div>
+</div>
 
-    <div class="lg-foot">© FT Engineering</div>
-  </div>
-  <script>
-    (function () {
-      var btn = document.getElementById('toggle-pw'), inp = document.getElementById('password');
-      btn.addEventListener('click', function () {
-        var show = inp.type === 'password';
-        inp.type = show ? 'text' : 'password';
-        btn.setAttribute('aria-pressed', show ? 'true' : 'false');
-        btn.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
-      });
-    })();
-  </script>
+<aside id="acceso" style="flex:0 0 400px;max-width:100%;box-sizing:border-box;border:2px solid #cfe1ff;background:#0a2a54">
+<div style="padding:10px 16px;border-bottom:2px solid #cfe1ff;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#cfe1ff">// acceso_clientes</div>
+<div style="padding:24px 24px 28px">
+<h2 style="margin:0;font-size:24px;font-weight:700">Portal de Clientes</h2>
+<form method="post" action="https://status.ft-engineering.org/login" style="margin-top:18px;display:flex;flex-direction:column;gap:6px">
+<label for="u6" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#cfe1ff">usuario</label>
+<input id="u6" name="username" type="text" autocomplete="username" style="height:44px;padding:0 12px;border:1px solid #8fb4ee;background:#06214a;color:#fff;font-size:15px">
+<label for="p6" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#cfe1ff;margin-top:10px">contraseña</label>
+<input id="p6" name="password" type="password" autocomplete="current-password" style="height:44px;padding:0 12px;border:1px solid #8fb4ee;background:#06214a;color:#fff;font-size:15px">
+<button type="submit" style="margin-top:16px;height:46px;border:0;background:#f58509;color:#0a2a54;font-size:15px;font-weight:700;cursor:pointer">Ingresar</button>
+</form>
+</div>
+</aside>
+</section>
+
+<!-- PROBLEMA / SOLUCION -->
+<section id="problema" style="background:#06214a;border-top:2px solid #cfe1ff;border-bottom:2px solid #cfe1ff">
+<div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,88px) clamp(20px,5vw,40px);box-sizing:border-box">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#f58509">// del problema a la solución</div>
+<h2 style="margin:12px 0 0;font-size:clamp(28px,6.5vw,42px);line-height:1.12;font-weight:700;max-width:760px">Menos digitación, menos errores, más tiempo para operar.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch;margin-top:44px">
+<div style="flex:1 1 400px;padding:30px;border:1px solid #8fb4ee">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#cfe1ff">// hoy, a mano</div>
+<ul style="margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:17px;color:#e6efff">
+<li>— Copiar datos de un sistema a otro</li>
+<li>— Digitar y revisar declaraciones aduaneras</li>
+<li>— Emitir facturas una por una</li>
+<li>— Leer cada HBL y compararlo con el sistema</li>
+<li>— Cargar tipos de cambio, naves y organizaciones</li>
+</ul>
+</div>
+<div style="flex:0 0 auto;align-self:center;font-size:44px;color:#f58509;font-weight:300" aria-hidden="true">→</div>
+<div style="flex:1 1 400px;padding:30px;border:2px solid #f58509;background:rgba(245,133,9,.08)">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#f58509">// con ft engineering</div>
+<ul style="margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:17px">
+<li>✓ Los datos viajan solos desde CargoWise</li>
+<li>✓ Las declaraciones se transmiten automáticamente</li>
+<li>✓ La facturación se genera desde la operación</li>
+<li>✓ El HBL se lee y se compara automáticamente</li>
+<li>✓ Los datos maestros se cargan solos</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MODULOS -->
+<section id="modulos" style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,40px);box-sizing:border-box">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#f58509">// módulos</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-top:28px">
+
+<div style="padding:26px;border:1px solid #8fb4ee;background:#0a2a54"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#f58509">MOD-01</div><h3 style="margin:10px 0 8px;font-size:21px;font-weight:700">Integración CargoWise</h3><p style="margin:0;color:#cfe1ff;font-size:15px">Conexión con sistemas externos a través de eAdaptor, sin cambiar su software.</p></div>
+
+<div style="padding:26px;border:1px solid #8fb4ee;background:#0a2a54"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#f58509">MOD-02</div><h3 style="margin:10px 0 8px;font-size:21px;font-weight:700">Declaraciones aduaneras</h3><p style="margin:0;color:#cfe1ff;font-size:15px">Transmisión automática a Aduana, carga aérea y marítima, con estado en vivo.</p></div>
+
+<div style="padding:26px;border:1px solid #8fb4ee;background:#0a2a54"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#f58509">MOD-03</div><h3 style="margin:10px 0 8px;font-size:21px;font-weight:700">Facturación electrónica</h3><p style="margin:0;color:#cfe1ff;font-size:15px">Documentos tributarios para Chile y Perú, generados desde sus operaciones.</p></div>
+
+<div style="padding:26px;border:1px solid #8fb4ee;background:#0a2a54"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#f58509">MOD-04</div><h3 style="margin:10px 0 8px;font-size:21px;font-weight:700">Lectura HBL</h3><p style="margin:0;color:#cfe1ff;font-size:15px">El HBL se lee automáticamente y se compara con los datos del sistema. Si lo desea, el contenido se escribe directamente en el sistema.</p></div>
+
+<div style="padding:26px;border:1px solid #8fb4ee;background:#0a2a54"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#f58509">MOD-05</div><h3 style="margin:10px 0 8px;font-size:21px;font-weight:700">Ingreso de datos</h3><p style="margin:0;color:#cfe1ff;font-size:15px">Carga automática de datos maestros: tipos de cambio, naves con número IMO y organizaciones.</p></div>
+
+<div style="padding:26px;border:1px solid #8fb4ee;background:#0a2a54"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#f58509">MOD-06</div><h3 style="margin:10px 0 8px;font-size:21px;font-weight:700">Reportes automáticos</h3><p style="margin:0;color:#cfe1ff;font-size:15px">Informes mensuales listos para descargar, sin trabajo manual.</p></div>
+
+<a class="xx" href="#contacto" style="display:flex;flex-direction:column;padding:26px;border:2px dashed #f58509;background:rgba(245,133,9,.08);color:#fff"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#f58509">MOD-XX</div><h3 style="margin:10px 0 8px;font-size:21px;font-weight:700">Su módulo</h3><p style="margin:0;color:#e6efff;font-size:15px">¿Un proceso que no está en la lista? Lo desarrollamos según su necesidad.</p><span style="margin-top:auto;padding-top:16px;font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;color:#f58509">contarnos_su_caso →</span></a>
+
+</div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso" style="background:#06214a;border-top:2px solid #cfe1ff;border-bottom:2px solid #cfe1ff">
+<div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,80px) clamp(20px,5vw,40px);box-sizing:border-box">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#f58509">// proceso</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:40px;margin-top:32px">
+<div style="border-top:2px solid #f58509;padding-top:20px"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8fb4ee">paso 1</div><h3 style="margin:8px 0;font-size:24px;font-weight:700">Entender</h3><p style="margin:0;color:#cfe1ff">Revisamos cómo trabaja su equipo hoy y qué parte del proceso conviene automatizar primero.</p></div>
+<div style="border-top:2px solid #f58509;padding-top:20px"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8fb4ee">paso 2</div><h3 style="margin:8px 0;font-size:24px;font-weight:700">Construir y probar</h3><p style="margin:0;color:#cfe1ff">Desarrollamos la solución y la validamos con sus datos reales antes de ponerla en marcha.</p></div>
+<div style="border-top:2px solid #f58509;padding-top:20px"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8fb4ee">paso 3</div><h3 style="margin:8px 0;font-size:24px;font-weight:700">Operar y mejorar</h3><p style="margin:0;color:#cfe1ff">Queda funcionando en su día a día, con ajustes a medida que crece.</p></div>
+</div>
+</div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,40px);box-sizing:border-box;display:flex;flex-wrap:wrap;gap:56px;justify-content:space-between">
+<div style="flex:1 1 420px;max-width:500px">
+<div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#f58509">// contacto</div>
+<h2 style="margin:10px 0 0;font-size:clamp(28px,6.5vw,48px);line-height:1.08;font-weight:700">¿Qué proceso quiere automatizar?</h2>
+<p style="margin:20px 0 0;color:#cfe1ff">Escríbanos unas líneas y le respondemos con una primera propuesta.</p>
+<p style="margin:28px 0 0;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#cfe1ff">// o_por_whatsapp</p><a class="wa" href="https://wa.me/56956884313?text=Hola%2C%20me%20gustar%C3%ADa%20consultar%20sobre%20automatizar%20un%20proceso." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;margin-top:10px;height:48px;padding:0 24px;border:2px solid #f58509;color:#fff;font-size:15px;font-weight:700;box-sizing:border-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="#f58509" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.200 5.300 5.300 0 0 0 1.100 2.800 12 12 0 0 0 4.600 4c1.700.7 2.400.8 3.200.7a2.800 2.800 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.2-.2-.5-.3z"/></svg>Escribir por WhatsApp</a>
+</div>
+<form id="form-contacto" action="https://formspree.io/f/xvkaegjd" method="POST" novalidate style="flex:1 1 480px;max-width:600px;display:flex;flex-direction:column;gap:6px">
+<label for="nombre" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#cfe1ff">nombre y empresa</label>
+<input id="nombre" name="nombre" type="text" required maxlength="200" autocomplete="name" style="height:44px;padding:0 12px;border:1px solid #8fb4ee;background:#06214a;color:#fff;font-size:15px;box-sizing:border-box;width:100%">
+<label for="email" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#cfe1ff;margin-top:10px">correo electrónico</label>
+<input id="email" name="email" type="email" required maxlength="200" autocomplete="email" style="height:44px;padding:0 12px;border:1px solid #8fb4ee;background:#06214a;color:#fff;font-size:15px;box-sizing:border-box;width:100%">
+<label for="mensaje" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#cfe1ff;margin-top:10px">proceso a automatizar</label>
+<textarea id="mensaje" name="mensaje" rows="5" required maxlength="5000" style="padding:12px;resize:vertical;border:1px solid #8fb4ee;background:#06214a;color:#fff;font-size:15px;box-sizing:border-box;width:100%"></textarea>
+<div class="hp" aria-hidden="true"><input id="hp-k3x9" name="_gotcha" type="text" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></div>
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAGbeleGKzJNL6fW9" data-language="es" data-theme="dark" style="margin-top:16px"></div>
+<button type="submit" id="enviar" style="margin-top:16px;align-self:flex-start;height:48px;padding:0 30px;border:0;background:#f58509;color:#0a2a54;font-size:15px;font-weight:700;cursor:pointer">Enviar consulta</button>
+<div id="estado" role="status" aria-live="polite"></div>
+</form>
+</section>
+
+<footer style="border-top:2px solid #cfe1ff;background:#06214a">
+<div style="max-width:1280px;margin:0 auto;padding:26px clamp(20px,5vw,40px);box-sizing:border-box;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#cfe1ff">
+<img src="brand/ft-logo-white.png" alt="FT Engineering" style="height:28px">
+<span>© ft engineering · chile y perú</span>
+<a href="#acceso">acceso_clientes</a>
+</div>
+</footer>
+
+</div>
+<script>
+(function () {
+  // Menú móvil
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav-main');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    burger.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  burger.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+
+  // Formulario de contacto (Formspree + Cloudflare Turnstile)
+  var form = document.getElementById('form-contacto');
+  var estado = document.getElementById('estado');
+  var boton = document.getElementById('enviar');
+  function msg(t, c) { estado.textContent = t; estado.className = c || ''; }
+  function resetCaptcha() { if (window.turnstile) { try { turnstile.reset(); } catch (_) {} } }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nombre = form.nombre.value.trim(), email = form.email.value.trim(), mensaje = form.mensaje.value.trim();
+    if (!nombre || !email || !mensaje) { msg('Por favor complete todos los campos.', 'err'); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg('Por favor revise su correo electrónico.', 'err'); return; }
+    var token = form.querySelector('[name="cf-turnstile-response"]');
+    if (!token || !token.value) { msg('Por favor espere a que termine la verificación e intente de nuevo.', 'err'); return; }
+    boton.disabled = true; msg('Enviando…');
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error('rechazado');
+        form.reset(); resetCaptcha();
+        msg('¡Gracias! Recibimos su consulta y le responderemos pronto.', 'ok');
+      })
+      .catch(function () {
+        resetCaptcha();
+        msg('No pudimos enviar su mensaje. Intente de nuevo o escríbanos por WhatsApp.', 'err');
+      })
+      .then(function () { boton.disabled = false; });
+  });
+})();
+</script>
 </body>
 </html>

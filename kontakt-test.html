@@ -15,7 +15,8 @@
   .tag{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#f58509}
   h1{margin:10px 0 0;font-size:clamp(28px,6.5vw,48px);line-height:1.08;font-weight:700}
   .intro p{margin:20px 0 0;color:#cfe1ff}
-  .mail{font-family:'IBM Plex Mono',monospace;font-size:15px;color:#fff!important}
+  .wa{display:inline-flex;align-items:center;margin-top:10px;height:48px;padding:0 24px;border:2px solid #f58509;color:#fff;font-size:15px;font-weight:700;text-decoration:none;box-sizing:border-box}
+  .wa:hover{background:rgba(245,133,9,.2)}
   form{flex:1 1 480px;max-width:600px;display:flex;flex-direction:column;gap:6px}
   label{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#cfe1ff;margin-top:10px}
   label:first-of-type{margin-top:0}
@@ -38,7 +39,8 @@
     <div class="tag">// contacto</div>
     <h1>¿Qué proceso quiere automatizar?</h1>
     <p>Escríbanos unas líneas y le respondemos con una primera propuesta.</p>
-    <p><a class="mail" href="mailto:felix@ft-engineering.org">felix@ft-engineering.org</a></p>
+    <p class="tag" style="margin-top:28px">// o_por_whatsapp</p>
+    <a class="wa" href="https://wa.me/56956884313?text=Hola%2C%20me%20gustar%C3%ADa%20consultar%20sobre%20automatizar%20un%20proceso." target="_blank" rel="noopener">Escribir por WhatsApp</a>
   </div>
 
   <form id="form-contacto" action="https://formspree.io/f/xvkaegjd" method="POST" novalidate>
@@ -101,7 +103,7 @@
       }
     }).catch(function () {
       if (window.turnstile) { try { turnstile.reset(); } catch (_) {} }
-      msg('No pudimos enviar su mensaje. Intente de nuevo o escríbanos a felix@ft-engineering.org.', 'err');
+      msg('No pudimos enviar su mensaje. Intente de nuevo o escríbanos por WhatsApp.', 'err');
     }).then(function () { boton.disabled = false; });
   });
 })();
